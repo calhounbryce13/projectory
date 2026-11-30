@@ -15,7 +15,7 @@ const get_project_numbers = async () => {
             populate_labels(data);
             return;
         }
-        window.alert("Error connecting to the database for project sums");
+        window.alert("Error connecting to database services");
     }catch(error){
         console.log(error);
     }

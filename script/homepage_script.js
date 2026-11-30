@@ -13,10 +13,13 @@ const get_project_numbers = async () => {
         if(response.status == 200){
             const data = await response.json();
             populate_labels(data);
+            return;
         }
+        window.alert("Error connecting to the database for project sums");
     }catch(error){
         console.log(error);
     }
+    return;
 }
 
 

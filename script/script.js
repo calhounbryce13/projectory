@@ -155,7 +155,7 @@ const fetch_for_login_status = async()=>{
 
 const check_user_login_status = async()=>{
     if(!(location.hostname == devHost)){
-        let loginStatus = await fetch_for_login_status();k
+        let loginStatus = await fetch_for_login_status();
         console.log("response from login service:", loginStatus);
         if(!loginStatus){
             if(window.location.pathname.endsWith('/userhome.html') || window.location.pathname.endsWith('/projects.html')){

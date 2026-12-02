@@ -372,7 +372,7 @@ const projectCardUI = {
             });
             if(response.status == 200) return true;
         }catch(error){
-            console.log(error);
+            console.error(error);
         }finally{
             clearTimeout(timer);
             if(animation) system.dismiss_loading(animationInstance);
@@ -385,9 +385,9 @@ const projectCardUI = {
             const user = await system.fetch_for_user_email();
             const title = JSON.parse(localStorage.getItem("Projectory"))["project-title"];
             const type = JSON.parse(localStorage.getItem("Projectory"))["project-type"];
-            const status = await this.request_to_delete_user_project(type, title, user);
+            const status = await projectCardUI.request_to_delete_user_project(type, title, user);
             if(status){
-                show_toast("All Done", "That project was successfully removed from your collection");
+                system.show_toast("All Done", "That project was successfully removed from your collection");
                 setTimeout(() => {
                     window.location.reload();
                 }, 2000);

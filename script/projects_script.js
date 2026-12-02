@@ -126,6 +126,7 @@ const projectCardUI = {
             parent.classList.remove('modal-overlay-backdrop-show');
         });
     },
+
     starting_project : async() => {
         const startButton = document.getElementById('start-modal-initiate');
         startButton.addEventListener('click', async(event) => {
@@ -189,7 +190,7 @@ const projectCardUI = {
             const addNewContainer = document.getElementById('add-new-container');
             addNewContainer.style.display = 'none';
         }
-        this.project_functions();
+        projectCardUI.project_functions();
     },
 
     populate_the_title_and_goal : function(projectCard, editModal){
@@ -957,7 +958,6 @@ const system = {
                 }
                 const projectType = String(JSON.parse(localStorage.getItem("Projectory"))["project-type"]).toLowerCase();
                 if(projectType == "planned"){
-                    console.log(form.elements['project-title'].value);
                     let response;
                     const animationInstance = system.show_loading();
                     try{
@@ -975,7 +975,10 @@ const system = {
                         switch(response.status){
                             case 201:
                                 system.show_toast("Perfect!", "your new planned project has been saved.");
-                                window.location.reload();
+                                form.elements['project-title'].value = "";
+                                form.elements['project-goal'].value = "";
+                                this.toggle_the_new_project_form();
+                                this.get_project_data();
                                 return;
                             case 400:
                                 system.show_toast("Uh Oh", "invalid request body");

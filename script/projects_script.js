@@ -956,7 +956,7 @@ const system = {
                     return;
                 }
                 const projectType = String(JSON.parse(localStorage.getItem("Projectory"))["project-type"]).toLowerCase();
-                if( projectType == "planned"){
+                if(projectType == "planned"){
                     let response;
                     const animationInstance = system.show_loading();
                     try{
@@ -972,14 +972,32 @@ const system = {
                             credentials:'include'
                         });
                         switch(response.status){
-                            case 200:
-                                system.show_toast("Perfect!", "new planned project has been saved");
+                            case 201:
+                                system.show_toast("Perfect!", "your new planned project has been saved.");
                                 window.location.reload();
                                 return;
+                            case 400:
+                                system.show_toast("Uh Oh", "invalid request body");
+                                return;
+                            case 401:
+                                system.show_toast("Uh Oh", "invalid user session");
+                                return;
+                            case 403:
+                                system.show_toast("Uh Oh", "It looks like a project with this name already exists in the same section");
+                                return;
+                            case 404:
+                                system.show_toast("Uh Oh", "user not found");
+                                return;
+                            case 500:
+                                system.show_toast("Uh Oh", "There was an issue connecting to the database to confirm your account. Please try again.");
+                                return;
+                            case 502:
+                                system.show_toast("Uh Oh", "There was an issue connecting to the database to save your project. Please try again.");
+                                return;
                             default:
+                                system.show_toast("Uh Oh", "There was an unexpected issue, please try again");
                                 break;
                         }
-                    system.show_toast("Sorry", "there seems to have been an issue submitting your project\n please try again");
                     }catch(error){
                         console.error(error);
                     }finally{

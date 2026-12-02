@@ -596,6 +596,13 @@ const system = {
         }
     },
 
+    clear_projects_view : function(){
+        const parent = Array.from(document.getElementsByClassName("user-projects"))[0];
+        parent.children.forEach((child) => {
+            parent.removeChild(child);
+        });
+    },
+
     show_modal_to_start_planned_project : function(event){
         system.populate_modal_to_start_planned_project(event);
         const parent = Array.from(document.getElementsByClassName('modal-overlay-backdrop'))[0];
@@ -978,6 +985,7 @@ const system = {
                                 form.elements['project-title'].value = "";
                                 form.elements['project-goal'].value = "";
                                 this.toggle_the_new_project_form();
+                                this.clear_projects_view();
                                 this.get_project_data();
                                 return;
                             case 400:

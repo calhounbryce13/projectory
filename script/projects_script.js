@@ -956,8 +956,8 @@ const system = {
                     return;
                 }
                 const projectType = String(JSON.parse(localStorage.getItem("Projectory"))["project-type"]).toLowerCase();
-                console.log(projectType);
                 if(projectType == "planned"){
+                    console.log(form.elements['project-title'].value);
                     let response;
                     const animationInstance = system.show_loading();
                     try{

@@ -382,7 +382,7 @@ const projectCardUI = {
 
     remove_user_project : async(event) => {
         if(confirm("Are you sure you want to PERMANENTLY delete this project? This cannot be undone.")){
-            const user = await fetch_for_user_email();
+            const user = await system.fetch_for_user_email();
             const title = JSON.parse(localStorage.getItem("Projectory"))["project-title"];
             const type = JSON.parse(localStorage.getItem("Projectory"))["project-type"];
             const status = await this.request_to_delete_user_project(type, title, user);

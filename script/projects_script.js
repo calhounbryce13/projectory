@@ -891,8 +891,8 @@ const system = {
                 dynamic_container.appendChild(subtaskSection);
             }
         }
-        if(JSON.parse(localStorage.getItem("Projectory"))["project-type"] == 'planned'){
-            const startProjectOption = this.build_project_start_container();
+        if(JSON.parse(localStorage.getItem("Projectory"))["project-type"] == 'Planned'){
+            const startProjectOption = system.build_project_start_container();
             dynamic_container.appendChild(startProjectOption);
         }
         parent.appendChild(dynamic_container);

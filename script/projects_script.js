@@ -598,7 +598,7 @@ const system = {
 
     clear_projects_view : function(){
         const parent = Array.from(document.getElementsByClassName("user-projects"))[0];
-        parent.children.forEach((child) => {
+        Array.from(parent.children).forEach((child) => {
             parent.removeChild(child);
         });
     },

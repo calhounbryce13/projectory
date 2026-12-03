@@ -685,6 +685,7 @@ a{
 }
 
 .user-projects{
+    position: relative;
     flex-direction: column;
     width: 75%;
     min-height: 2vh;
@@ -1794,7 +1795,7 @@ footer{
     top: 50%;
     transform: translate(-50%, -50%);
     left: 250%;
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -1809,6 +1810,7 @@ footer{
 
 .start-project-modal-show{
     left: 50%;
+    display: flex;
 }
 
 .start-modal-title-container{

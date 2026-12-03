@@ -4,6 +4,7 @@ import TEST_PROJECTS from "../db_dev/user_data.js";
 import svgs from "./svg.js";
 
 const LOADING_ANIMATION_DELAY = 1000; 
+const PROJECTS_PER_PAGE = 3;
 
 document.addEventListener("DOMContentLoaded", async() => {
     await system.get_project_data()
@@ -185,6 +186,8 @@ const projectCardUI = {
         Output(s): None
         */
         const userProjectsArray = Array.from(projects);
+        const numPages = Math.ceil(userProjectsArray.length / PROJECTS_PER_PAGE);
+        console.log(numPages);
         userProjectsArray.forEach((singleProject, index, array) => system.build_project_card(singleProject, index, array));
         if(JSON.parse(localStorage.getItem("Projectory"))["project-type"] == 'complete'){
             const addNewContainer = document.getElementById('add-new-container');
@@ -592,6 +595,7 @@ const system = {
         else{
             console.log("DEV MODE");
             const projectType = JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase();
+            console.log(projectType);
             projectCardUI.populate_project_screen((TEST_PROJECTS["testUser"])[projectType]);
         }
     },
@@ -862,19 +866,14 @@ const system = {
 
     build_project_card : function(singleProject, index, array){
         const parent = system.build_parent_container();
-
         parent.appendChild(system.build_content_header("Title:"));
-
         const title = this.build_title(singleProject);
         parent.appendChild(title);
-
         const dynamic_container = document.createElement("div");
         dynamic_container.classList.add("dynamic-container");
         dynamic_container.appendChild(system.build_content_header("Goal:"))
-
         const goal = this.build_goal(singleProject);
         dynamic_container.appendChild(goal);
-
         if(singleProject.links){
             if(singleProject.links.length > 0){
                 const sectionHeader = this.build_section_header('Resources','toggle-project-resources');

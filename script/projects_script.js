@@ -369,8 +369,8 @@ const projectCardUI = {
                     "x-user-email": user
                 },
                 body: JSON.stringify({
-                    "project-type": type,
-                    "project-name": title
+                    "project_type": type,
+                    "project_name": title
                 })
             });
             if(response.status == 200) return true;

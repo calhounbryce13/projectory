@@ -26,13 +26,14 @@
     background-color: var(--yellow-gold);
     background-repeat: no-repeat;
     background-position: center;
+    background-size: 80%;
 }
 
 #page-control-buttons > #left{
-    background-image: url("../icons/arrow_left_alt_24dp_023047_FILL0_wght400_GRAD0_opsz24.png");
+    background-image: url("../icons/arrow_left_alt_50dp_023047_FILL0_wght400_GRAD0_opsz48.png");
 }
 #page-control-buttons > #right{
-    background-image: url("../icons/arrow_right_alt_24dp_023047_FILL0_wght400_GRAD0_opsz24.png");
+    background-image: url("../icons/arrow_right_alt_50dp_023047_FILL0_wght400_GRAD0_opsz48.png");
 }
 
 #page-status{

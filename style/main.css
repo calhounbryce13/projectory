@@ -1386,9 +1386,8 @@ footer{
 
 #close-add-project-form{
     position: absolute;
-    height: 6vw;
-    width: 6vw;
-    background-color: black;
+    height: 8vw;
+    width: 8vw;
     top: 4%;
     right: 2%;
 }
@@ -1409,7 +1408,6 @@ footer{
     #close-add-project-form{
         height: 2vw;
         width: 2vw;
-        background-color: black;
         cursor: pointer;
         position: absolute;
         top: 4%;

@@ -187,6 +187,7 @@ const projectCardUI = {
             pageStatus.classList.add("page-icon");
             statusContainer.appendChild(pageStatus);
         }
+        return numPages;
     },
 
     populate_project_screen : function(projects){
@@ -198,12 +199,13 @@ const projectCardUI = {
         */
         const userProjectsArray = Array.from(projects);
         userProjectsArray.forEach((singleProject, index, array) => system.build_project_card(singleProject, index, array));
-        projectCardUI.build_page_icons(userProjectsArray);
+        const numPages = projectCardUI.build_page_icons(userProjectsArray);
         if(JSON.parse(localStorage.getItem("Projectory"))["project-type"] == 'complete'){
             const addNewContainer = document.getElementById('add-new-container');
             addNewContainer.style.display = 'none';
         }
         projectCardUI.project_functions();
+        return numPages;
     },
 
     populate_the_title_and_goal : function(projectCard, editModal){
@@ -588,12 +590,13 @@ const system = {
                 that is not specific to a page or single UI component. 
      */
     get_project_data : async() => {
+        let numPages;
         if(!(location.hostname == "127.0.0.1")){
             try{
                 let projects = await system.send_a_request_to_get_user_projects();
                 if(!projects) return;
                 let userProjects = await projects.json();
-                projectCardUI.populate_project_screen(userProjects);
+                numPages = projectCardUI.populate_project_screen(userProjects);
             }catch(error){
                 console.log(error);
                 system.show_toast("Uh Oh", "There was an error fetching your project data, please try again");
@@ -604,55 +607,26 @@ const system = {
             console.log("DEV MODE");
             const projectType = JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase();
             console.log(projectType);
-            projectCardUI.populate_project_screen((TEST_PROJECTS["testUser"])[projectType]);
+            numPages = projectCardUI.populate_project_screen((TEST_PROJECTS["testUser"])[projectType]);
         }
-        //page_navigation_functionality();
+        page_navigation_functionality(numPages);
     },
 
-    page_navigation_functionality : function(){
+    page_navigation_functionality : function(numPages){
+        console.log("here");
         const storageObj = JSON.parse(localStorage.getItem("projectory"))
         if(!storageObj["page-index"]){
             storageObj["page-index"] = 0;
             localStorage.setItem("Projectory", JSON.stringify(storageObj));
         }
-        const pageIndex = JSON.parse(localStorage.getItem("Projectory"))["page-index"];
+        const pageIndex = Number(JSON.parse(localStorage.getItem("Projectory"))["page-index"]);
+        const pageIcons = document.getElementById("page-status");
+        Array.from(pageIcons.children)[pageIndex].classList.add("on-page");
+        
 
         //todo: set navigation event listeners here
+        //const mostRecent = (pageIndex != 0) ? (pageIndex - 1) : numPages;
     },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     clear_projects_view : function(){

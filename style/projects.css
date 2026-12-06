@@ -1,5 +1,6 @@
 :root{
     --deep-blue: #023047;
+    --yellow-gold: #ffb703;
 }
 
 #editor-project-type{
@@ -22,6 +23,7 @@
     height: 10vw;
     width: 10vw;
     border-radius: 10px;
+    background-color: var(--yellow-gold);
 }
 
 #page-status{
@@ -36,6 +38,10 @@
     height: 5vw;
     width: 5vw;
     border: 2px solid black;
+}
+
+.on-page{
+    background-color: black;
 }
 
 

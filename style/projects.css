@@ -5,3 +5,69 @@
 #editor-project-type{
     color: var(--deep-blue) !important;
 }
+
+#page-controls{
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 98%;
+    height: auto;
+    gap: 20px;
+}
+
+#page-control-buttons{
+    gap: 20px;
+}
+
+#page-control-buttons > button{
+    height: 10vw;
+    width: 10vw;
+    border-radius: 10px;
+}
+
+#page-status{
+    flex-direction: row;
+    gap: 5px;
+    max-width: 65%;
+    overflow-x: auto;
+}
+
+.page-icon{
+    border-radius: 50%;
+    height: 5vw;
+    width: 5vw;
+    border: 2px solid black;
+}
+
+
+@media(min-width: 900px){
+    #page-controls{
+        flex-direction: row;
+        justify-content: flex-start;
+        width: 75%;
+        height: auto;
+        gap: 10px;
+    }
+
+    #page-control-buttons{
+        gap: 10px;
+    }
+
+    #page-control-buttons > button{
+        height: 2vw;
+        width: 2vw;
+        border-radius: 5px;
+    }
+
+    #page-status{
+        flex-direction: row;
+        gap: 5px;
+    }
+
+    .page-icon{
+        border-radius: 50%;
+        height: 1.5vw;
+        width: 1.5vw;
+    }
+
+}
+

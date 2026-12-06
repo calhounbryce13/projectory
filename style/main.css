@@ -1362,6 +1362,16 @@ footer{
     top: 5vh;
     left: 50%;
     transform: translateX(-50%);
+    width: 90%;
+}
+
+.add-project-form textarea{
+    font-size: 4.5vw;
+    width: 100%;
+}
+
+.add-project-form h3{
+    width: 90%;
 }
 
 .add-project-form > form{
@@ -1370,12 +1380,21 @@ footer{
 
 }
 
-
 .add-project-form textarea{
     border-radius: 20px;
 }
 
+#close-add-project-form{
+    position: absolute;
+    height: 6vw;
+    width: 6vw;
+    background-color: black;
+    top: 4%;
+    right: 2%;
+}
+
 @media(min-width: 900px){
+    /*DESKTOP*/
     .add-project-form > form{
         width: 90vw;
     }
@@ -1386,22 +1405,21 @@ footer{
         font-size: 2.25vw;
         width: 100%;
     }
+
+    #close-add-project-form{
+        height: 2vw;
+        width: 2vw;
+        background-color: black;
+        cursor: pointer;
+        position: absolute;
+        top: 4%;
+        right: 2%;
+    }
 }
 
-#close-add-project-form{
-    height: 2vw;
-    width: 2vw;
-    background-color: black;
-    cursor: pointer;
-    position: absolute;
-    top: 4%;
-    right: 2%;
-}
 
 .add-project-header-container{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
 }
 
 .project-form-show{

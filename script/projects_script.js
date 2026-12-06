@@ -609,13 +609,14 @@ const system = {
             console.log(projectType);
             numPages = projectCardUI.populate_project_screen((TEST_PROJECTS["testUser"])[projectType]);
         }
-        page_navigation_functionality(numPages);
+        system.page_navigation_functionality(numPages);
     },
 
     page_navigation_functionality : function(numPages){
         console.log("here");
-        const storageObj = JSON.parse(localStorage.getItem("projectory"))
-        if(!storageObj["page-index"]){
+        const storageObj = JSON.parse(localStorage.getItem("Projectory"));
+        console.log(storageObj);
+        if(!(storageObj["page-index"])){
             storageObj["page-index"] = 0;
             localStorage.setItem("Projectory", JSON.stringify(storageObj));
         }

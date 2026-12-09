@@ -250,7 +250,6 @@ const projectCardUI = {
     },
 
     populate_editor : function(event, editModal){
-        //! change the name of 1 of 2 'projectCard' references!
         /* 
         description: Function to populate the edit project modal with the relevant data
         input(s); The clicked event, modal element
@@ -258,7 +257,7 @@ const projectCardUI = {
         */
         const projectCard = (event.target).closest(".project-card");
         const editorType = document.getElementById("editor-project-type");
-        const projectType = JSON.parse(localStorage.getItem("Projectory"))["project-type"];
+        const projectType = localStorage.getItem("Projectory-project-type");
         const resourcesHeader = Array.from(document.getElementsByClassName("project-section-header"))[0];
         const setOfResources = Array.from(document.getElementsByClassName("project-resources-edit-modal"))[0];
         editorType.textContent = projectType + " ";

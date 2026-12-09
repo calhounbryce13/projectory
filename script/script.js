@@ -5,7 +5,6 @@ const PASSWORD_MIN = 8;
 const LOADING_ANIMATION_DELAY = 1000; // in ms
 const devHost = "127.0.0.1";
 
-
 const log_traffic = async () => {
     if(!(sessionStorage.getItem("successful-traffic-log.PROJECTORY"))){
         try{
@@ -24,9 +23,8 @@ const log_traffic = async () => {
         }
     }
 };
+
 log_traffic();
-
-
 
 const keeping_the_services_awake = function(){
     if(location.hostname != devHost){
@@ -118,12 +116,9 @@ const feedback_functionality = function(){
 }
 
 const check_local_storage = function(){
-    if(!(localStorage.getItem("Projectory"))){
-        localStorage.setItem("Projectory", JSON.stringify({
-            "project-type":"",
-            "project-title": ""
-        }));
-    }
+    if(!(localStorage.getItem("Projectory-project-type"))){
+        localStorage.setItem("Projectory-project-type", "");
+    }    
 }
 
 const fetch_for_login_status = async()=>{
@@ -178,7 +173,6 @@ const check_user_login_status = async()=>{
     console.log("DEV MODE");
     return;
 }
-
 
 const user_logout = async()=>{
     try{
@@ -250,9 +244,6 @@ const remove_user_account_functionality = function(){
 
 }
 
-
-
-
 const fetch_for_user_email = async()=>{
     const animationInstance = show_loading();
     try{
@@ -270,7 +261,6 @@ const fetch_for_user_email = async()=>{
     }
     return false;
 }
-
 
 const send_request_to_remove_a_link = async(title, user, linkText)=>{
     const animationInstance = show_loading();
@@ -365,7 +355,6 @@ const process_the_form_to_add_a_new_link = async(event, projects, i)=>{
     }
     show_toast("Sorry", "unable to add a new link to that project")
 }
-
 
 
 //! JUNK !//
@@ -478,7 +467,6 @@ const send_a_request_to_get_user_projects = async()=>{
 }
 
 
-
 const clear_container = function(container){
     if(container){
         while(container.children.length > 0){
@@ -500,7 +488,6 @@ const update_user_projects_view = async()=>{
         }
     }
 }
-
 
 
 const process_signup_data = async(event)=>{
@@ -718,7 +705,6 @@ const send_request_to_make_current_project = async(title, goal, steps) => {
     return false;
 }
 
-
 const add_task_to_new_functionality = function(){
     const projectFieldset = document.getElementById('project-fieldset');
     if(projectFieldset){
@@ -776,9 +762,7 @@ const home_page_listeners = function(){
     for(let x = 0; x < buttons.length; x++){
         if(buttons[x]){
             buttons[x].addEventListener('click',()=>{
-                const localObj = JSON.parse(localStorage.getItem("Projectory"));
-                localObj["project-type"] = buttons[x].id;
-                localStorage.setItem("Projectory", JSON.stringify(localObj));
+                localStorage.setItem("Projectory-project-type", buttons[x].id);
                 window.location.assign("projects.html");
             });
         }

@@ -2,6 +2,7 @@
 import { endpoints } from "./endpoints.js";
 import TEST_PROJECTS from "../db_dev/user_data.js";
 import svgs from "./svg.js";
+import * as UI from './interface.js';
 
 const LOADING_ANIMATION_DELAY = 1000; 
 const PROJECTS_PER_PAGE = 3;
@@ -169,11 +170,11 @@ const projectCardUI = {
         });
         
 
-        if(JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase() == 'current'){
+        if(localStorage.getItem("Projectory-project-type").toLowerCase() == "current"){
             this.expanded_list_functionality('toggle-project-resources', 'project-resources');
             this.expanded_list_functionality('toggle-project-steps', 'project-steps');
         }
-        else if(JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase() == 'planned'){
+        else if(localStorage.getItem("Projectory-project-type").toLowerCase() == 'planned'){
             this.start_a_planned_project_functionality();
         }
     },
@@ -200,7 +201,7 @@ const projectCardUI = {
         const userProjectsArray = Array.from(projects);
         userProjectsArray.forEach((singleProject, index, array) => system.build_project_card(singleProject, index, array));
         const numPages = projectCardUI.build_page_icons(userProjectsArray);
-        if(JSON.parse(localStorage.getItem("Projectory"))["project-type"] == 'complete'){
+        if(localStorage.getItem("Projectory-project-type") == "Complete"){
             const addNewContainer = document.getElementById('add-new-container');
             addNewContainer.style.display = 'none';
         }
@@ -605,28 +606,53 @@ const system = {
         }
         else{
             console.log("DEV MODE");
-            const projectType = JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase();
-            console.log(projectType);
+            const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
             numPages = projectCardUI.populate_project_screen((TEST_PROJECTS["testUser"])[projectType]);
         }
         system.page_navigation_functionality(numPages);
     },
 
     page_navigation_functionality : function(numPages){
-        console.log("here");
-        const storageObj = JSON.parse(localStorage.getItem("Projectory"));
-        console.log(storageObj);
-        if(!(storageObj["page-index"])){
-            storageObj["page-index"] = 0;
-            localStorage.setItem("Projectory", JSON.stringify(storageObj));
+        if(!(localStorage.getItem("Projectory-page-index"))){
+            localStorage.setItem("Projectory-page-index", 0);
         }
-        const pageIndex = Number(JSON.parse(localStorage.getItem("Projectory"))["page-index"]);
+        const pageIndex = Number(localStorage.getItem("Projectory-page-index"));
         const pageIcons = document.getElementById("page-status");
         Array.from(pageIcons.children)[pageIndex].classList.add("on-page");
-        
 
-        //todo: set navigation event listeners here
-        //const mostRecent = (pageIndex != 0) ? (pageIndex - 1) : numPages;
+        const rightButton = document.getElementById("right");
+        const leftButton = document.getElementById("left");
+        rightButton.addEventListener("click", () => system.navigate_pages(true, numPages));
+        leftButton.addEventListener("click", () => system.navigate_pages(false, numPages));
+    },
+
+
+    navigate_pages : function(boolean, numPages){
+        const pageStatusContainer = UI.get_element_by_id("page-status");
+        if(pageStatusContainer){
+            const pageIndicators = Array.from(pageStatusContainer.children);
+            const currentIndex = Number(localStorage.getItem("Projectory-page-index"));
+            if(UI.class_list_remove(pageIndicators[currentIndex], "on-page")){
+                const nextIndex = (boolean) ?
+                (
+                    (currentIndex >= (numPages - 1)) ?
+                    0 : 
+                    (currentIndex + 1)
+                ) :
+                (
+                    (currentIndex <= 0) ?
+                    (numPages - 1) :
+                    (currentIndex - 1)
+                );
+                if(UI.class_list_add(pageIndicators[nextIndex], "on-page")){
+                    localStorage.setItem("Projectory-page-index", nextIndex);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        return;
     },
 
 
@@ -920,7 +946,7 @@ const system = {
                 dynamic_container.appendChild(subtaskSection);
             }
         }
-        if(JSON.parse(localStorage.getItem("Projectory"))["project-type"] == 'Planned'){
+        if(localStorage.getItem("Projectory-project-type") == "Planned"){
             const startProjectOption = system.build_project_start_container();
             dynamic_container.appendChild(startProjectOption);
         }
@@ -1119,14 +1145,14 @@ const system = {
 
     update_header_text : function(){
         const header = document.getElementsByTagName('h2')[0];
-        header.textContent = `My ${JSON.parse(localStorage.getItem("Projectory"))["project-type"]} Projects`;
+        header.textContent = `My ${localStorage.getItem("Projectory-project-type")} Projects`;
     },
 
     new_project_populate_form : function(){
-        const projectType = JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase();
+        const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
         const sectionName = document.getElementById("new-project-section-name");
         sectionName.textContent = projectType
-        if(projectType != 'planned'){
+        if(projectType != "planned"){
             system.add_fields_for_subtasks();
             return;
         }

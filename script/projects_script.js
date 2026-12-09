@@ -44,12 +44,10 @@ const projectCardUI = {
     },
 
     show_modal_to_edit_a_project : function(event){
-        if(JSON.parse(localStorage.getItem("Projectory"))["project-type"] != 'complete'){
-            const localObj = JSON.parse(localStorage.getItem("Projectory"));
+        if(localStorage.getItem("Projectory-project-type").toLowerCase() != "complete"){
             const ancestor = event.target.closest(".project-title-container");
             const titleElement = ancestor.querySelector(".project-title");
-            localObj["project-title"] = titleElement.textContent;
-            localStorage.setItem("Projectory", JSON.stringify(localObj));
+            localStorage.setItem("Projectory-project-type", JSON.stringify(titleElement.textContent));
             const editModal = Array.from(document.getElementsByClassName('edit-project-modal'))[0];
             const backdrop = Array.from(document.getElementsByClassName('modal-overlay-backdrop'))[0];
             this.populate_editor(event, editModal);
@@ -617,13 +615,19 @@ const system = {
             localStorage.setItem("Projectory-page-index", 0);
         }
         const pageIndex = Number(localStorage.getItem("Projectory-page-index"));
-        const pageIcons = document.getElementById("page-status");
-        Array.from(pageIcons.children)[pageIndex].classList.add("on-page");
-
-        const rightButton = document.getElementById("right");
-        const leftButton = document.getElementById("left");
-        rightButton.addEventListener("click", () => system.navigate_pages(true, numPages));
-        leftButton.addEventListener("click", () => system.navigate_pages(false, numPages));
+        const pageIcons = UI.get_element_by_id("page-status");
+        if(pageIcons){
+            UI.class_list_add(Array.from(pageIcons.children)[pageIndex], "on-page");
+            const rightButton = UI.get_element_by_id("right");
+            const leftButton = UI.get_element_by_id("left");
+            if(rightButton && leftButton){
+                rightButton.addEventListener("click", () => system.navigate_pages(true, numPages));
+                leftButton.addEventListener("click", () => system.navigate_pages(false, numPages));
+                return;
+            }
+            return;
+        }
+        return;
     },
 
     navigate_pages : function(boolean, numPages){
@@ -685,7 +689,6 @@ const system = {
     },
 
     send_a_request_to_get_user_projects : async()=>{
-
         let animationInstance = false;
         const timer = setTimeout(() => {
             animationInstance = system.show_loading();

@@ -626,7 +626,6 @@ const system = {
         leftButton.addEventListener("click", () => system.navigate_pages(false, numPages));
     },
 
-
     navigate_pages : function(boolean, numPages){
         const pageStatusContainer = UI.get_element_by_id("page-status");
         if(pageStatusContainer){
@@ -654,7 +653,6 @@ const system = {
         }
         return;
     },
-
 
     clear_projects_view : function(){
         const parent = Array.from(document.getElementsByClassName("user-projects"))[0];
@@ -694,7 +692,7 @@ const system = {
         });
         let projects;
         try{
-            const projectType = JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase();
+            const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
             projects = await fetch(endpoints.projects_view,{
                 headers:{
                     "Content-type": "application/json"

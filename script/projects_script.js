@@ -47,7 +47,7 @@ const projectCardUI = {
         if(localStorage.getItem("Projectory-project-type").toLowerCase() != "complete"){
             const ancestor = event.target.closest(".project-title-container");
             const titleElement = ancestor.querySelector(".project-title");
-            localStorage.setItem("Projectory-project-type", JSON.stringify(titleElement.textContent));
+            localStorage.setItem("Projectory-project-title", JSON.stringify(titleElement.textContent));
             const editModal = Array.from(document.getElementsByClassName('edit-project-modal'))[0];
             const backdrop = Array.from(document.getElementsByClassName('modal-overlay-backdrop'))[0];
             this.populate_editor(event, editModal);
@@ -141,7 +141,7 @@ const projectCardUI = {
             steps.push(textarea.value);
             if(await system.send_request_to_make_current_project(title, goal, steps)){
                 const user = await system.fetch_for_user_email();
-                const projectType = JSON.parse(localStorage.getItem("Projectory"))["project-type"].toLowerCase();
+                const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
                 if(await request_to_delete_user_project(projectType, title, user)){
                     window.location.reload();
                     return;
@@ -197,14 +197,18 @@ const projectCardUI = {
         Output(s): None
         */
         const userProjectsArray = Array.from(projects);
-        userProjectsArray.forEach((singleProject, index, array) => system.build_project_card(singleProject, index, array));
-        const numPages = projectCardUI.build_page_icons(userProjectsArray);
-        if(localStorage.getItem("Projectory-project-type") == "Complete"){
-            const addNewContainer = document.getElementById('add-new-container');
-            addNewContainer.style.display = 'none';
+        if(userProjectsArray.length > 0){
+            //todo: populate the project matrix here. then pass the index that is in localstorage into the foreach
+            userProjectsArray.forEach((singleProject, index, array) => system.build_project_card(singleProject, index, array));
+            const numPages = projectCardUI.build_page_icons(userProjectsArray);
+            if(localStorage.getItem("Projectory-project-type") == "Complete"){
+                const addNewContainer = document.getElementById('add-new-container');
+                addNewContainer.style.display = 'none';
+            }
+            projectCardUI.project_functions();
+            return numPages;
         }
-        projectCardUI.project_functions();
-        return numPages;
+        return;
     },
 
     populate_the_title_and_goal : function(projectCard, editModal){
@@ -396,8 +400,8 @@ const projectCardUI = {
     remove_user_project : async(event) => {
         if(confirm("Are you sure you want to PERMANENTLY delete this project? This cannot be undone.")){
             const user = await system.fetch_for_user_email();
-            const title = JSON.parse(localStorage.getItem("Projectory"))["project-title"];
-            const type = JSON.parse(localStorage.getItem("Projectory"))["project-type"];
+            const title = localStorage.getItem("Projectory-project-title");
+            const type = localStorage.getItem("Projectory-project-type");
             const status = await projectCardUI.request_to_delete_user_project(type, title, user);
             if(status){
                 system.show_toast("All Done", "That project was successfully removed from your collection");
@@ -475,8 +479,8 @@ const projectCardUI = {
                 },
                 body: JSON.stringify({
                     "user": email,
-                    "category":JSON.parse(localStorage.getItem("Projectory"))["project-type"],
-                    "old-title": JSON.parse(localStorage.getItem("Projectory"))["project-title"],
+                    "category":localStorage.getItem("Projectory-project-type"),
+                    "old-title": localStorage.getItem("Projectory-project-title"),
                     "new-title": newTitle
                 })
             });
@@ -536,8 +540,8 @@ const projectCardUI = {
                 },
                 body: JSON.stringify({
                     "user": email,
-                    "category":JSON.parse(localStorage.getItem("Projectory"))["project-type"],
-                    "title": JSON.parse(localStorage.getItem("Projectory"))["project-title"],
+                    "category":localStorage.getItem("Projectory-project-type"),
+                    "title": localStorage.getItem("Projectory-project-title"),
                     "new-goal": newGoal
                 })
             });
@@ -630,6 +634,7 @@ const system = {
     },
 
     navigate_pages : function(boolean, numPages){
+        //todo: reset the view after clearing the necessary conditions
         const pageStatusContainer = UI.get_element_by_id("page-status");
         if(pageStatusContainer){
             const pageIndicators = Array.from(pageStatusContainer.children);
@@ -1018,7 +1023,7 @@ const system = {
                     system.show_toast("Uh Oh!", "please fill out the entire form!");
                     return;
                 }
-                const projectType = String(JSON.parse(localStorage.getItem("Projectory"))["project-type"]).toLowerCase();
+                const projectType = String(localStorage.getItem("Projectory-project-type")).toLowerCase();
                 if(projectType == "planned"){
                     let response;
                     const animationInstance = system.show_loading();

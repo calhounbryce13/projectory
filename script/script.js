@@ -450,7 +450,7 @@ const send_a_request_to_get_user_projects = async()=>{
             },
             credentials: 'include',
             method: 'POST',
-            body: JSON.stringify({"project-type": JSON.parse(localStorage.getItem("Projectory"))["project-type"]})
+            body: JSON.stringify({"project-type": localStorage.getItem("Projectory-project-type")})
         });
     }catch(error){
         console.log(error);

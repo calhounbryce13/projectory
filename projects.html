@@ -59,7 +59,7 @@
         </div>
         <div class="add-project-form">
             <form class="container">
-                <div id="close-add-project-form">
+                <div id="close-add-project-form" title="close form">
                     <svg viewBox="0 -960 960 960" fill="#023047">
                         <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
                     </svg>
@@ -80,7 +80,12 @@
                         <textarea name="project-goal" placeholder="project goal"></textarea>
                     </div>
                 </fieldset>
-                <button type="submit" id="submit-new-project-button"></button>
+                <div id="add-project-options-container" class="container">
+                    <button type="submit" class="container" id="submit-new-project-button" title="submit new project">
+                        save
+                        <div class="submit-icon"></div>
+                    </button>
+                </div>
             </form>
         </div>
         <div class="start-project-modal">
@@ -101,8 +106,6 @@
                 <button class="start-project-options-button-class" id="start-modal-initiate">start</button>
             </div>
         </div>
-
-
 
         <div class="edit-project-modal">
             <div class="edit-modal-title-container">

@@ -6,6 +6,7 @@ import * as UI from './interface.js';
 
 const LOADING_ANIMATION_DELAY = 1000; 
 const PROJECTS_PER_PAGE = 3;
+const USER_PROJECTS_MATRIX = [];
 
 document.addEventListener("DOMContentLoaded", async() => {
     await system.get_project_data()
@@ -198,15 +199,12 @@ const projectCardUI = {
         */
         const userProjectsArray = Array.from(projects);
         if(userProjectsArray.length > 0){
-            //todo: populate the project matrix here. then pass the index that is in localstorage into the foreach
             userProjectsArray.forEach((singleProject, index, array) => system.build_project_card(singleProject, index, array));
-            const numPages = projectCardUI.build_page_icons(userProjectsArray);
             if(localStorage.getItem("Projectory-project-type") == "Complete"){
                 const addNewContainer = document.getElementById('add-new-container');
                 addNewContainer.style.display = 'none';
             }
             projectCardUI.project_functions();
-            return numPages;
         }
         return;
     },
@@ -598,7 +596,11 @@ const system = {
                 let projects = await system.send_a_request_to_get_user_projects();
                 if(!projects) return;
                 let userProjects = await projects.json();
-                numPages = projectCardUI.populate_project_screen(userProjects);
+                userProjects = Array.from(userProjects);
+                numPages = projectCardUI.build_page_icons(userProjects);
+                //todo: populate the project matrix here. then pass the matrix index that is in localstorage into populate_project() in place of the entire array
+                const singlePage = populate_project_matrix(numPages, userProjects);
+                projectCardUI.populate_project_screen(singlePage);
             }catch(error){
                 console.log(error);
                 system.show_toast("Uh Oh", "There was an error fetching your project data, please try again");
@@ -608,10 +610,77 @@ const system = {
         else{
             console.log("DEV MODE");
             const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
-            numPages = projectCardUI.populate_project_screen((TEST_PROJECTS["testUser"])[projectType]);
+            const devProjects = (TEST_PROJECTS["testUser"])[projectType];
+            numPages = projectCardUI.build_page_icons(devProjects);
+            //todo: populate the project matrix here. then pass the matrix index that is in localstorage into populate_project() in place of the entire array
+            //const singleDevPage = populate_project_matrix(numPages, userProjects);
+            projectCardUI.populate_project_screen(devProjects);
         }
         system.page_navigation_functionality(numPages);
     },
+
+
+
+
+
+
+
+
+    populate_project_matrix : function(numPages, userProjects){
+
+        //todo: need to be able to return a single index in the matrix... need to set local storage before this
+        let projectCounter = 0;
+        for(let i = 0; i < numPages; i++){
+            USER_PROJECTS_MATRIX.push([]);
+            let localCounter = 0;
+            do{
+                USER_PROJECTS_MATRIX[numPages].push(userProjects[projectCounter]);
+                projectCounter++;
+                localCounter++;
+            }while(localCounter <= (PROJECTS_PER_PAGE - 1));
+            console.log(USER_PROJECTS_MATRIX);
+        }
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     page_navigation_functionality : function(numPages){
         if(!(localStorage.getItem("Projectory-page-index"))){
@@ -620,12 +689,14 @@ const system = {
         const pageIndex = Number(localStorage.getItem("Projectory-page-index"));
         const pageIcons = UI.get_element_by_id("page-status");
         if(pageIcons){
-            UI.class_list_add(Array.from(pageIcons.children)[pageIndex], "on-page");
-            const rightButton = UI.get_element_by_id("right");
-            const leftButton = UI.get_element_by_id("left");
-            if(rightButton && leftButton){
-                rightButton.addEventListener("click", () => system.navigate_pages(true, numPages));
-                leftButton.addEventListener("click", () => system.navigate_pages(false, numPages));
+            if(UI.class_list_add(Array.from(pageIcons.children)[pageIndex], "on-page")){
+                const rightButton = UI.get_element_by_id("right");
+                const leftButton = UI.get_element_by_id("left");
+                if(rightButton && leftButton){
+                    rightButton.addEventListener("click", () => system.navigate_pages(true, numPages));
+                    leftButton.addEventListener("click", () => system.navigate_pages(false, numPages));
+                    return;
+                }
                 return;
             }
             return;

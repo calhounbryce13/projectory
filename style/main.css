@@ -1404,7 +1404,6 @@ footer{
         font-size: 2.25vw;
         width: 100%;
     }
-
     #close-add-project-form{
         height: 2vw;
         width: 2vw;
@@ -1412,6 +1411,9 @@ footer{
         position: absolute;
         top: 4%;
         right: 2%;
+    }
+    #close-add-project-form:hover{
+        scale: 1.5;
     }
 }
 
@@ -1475,15 +1477,43 @@ footer{
 }
 
 #submit-new-project-button{
+    gap: 30px;
+    font-size: 9vw;
+    height: auto;
+    width: auto;
+    margin: 2vh;
+    border: 2px solid var(--deep-blue);
+    color: var(--deep-blue);
+}
+
+.submit-icon{
     background-image: url('../icons/submit-icon.svg');
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
-    height: 4vh;
-    width: 16vh;
-    margin: 2vh;
-    border: 2px solid var(--deep-blue);
+    height: 9vw;
+    width: 9vw;
 }
+
+#add-project-options-container{
+    width: 90%;
+}
+
+@media(min-width: 900px){
+    #submit-new-project-button{
+        font-size: 3vw;
+        gap: 10px;
+    }
+    .submit-icon{
+        height: 3vw;
+        width: 3vw;
+    }
+    #add-project-options-container{
+        justify-content: flex-end !important;
+    }
+}
+
+
 #submit-new-project-button:hover{
     filter: brightness(85%);
 }

@@ -1482,8 +1482,9 @@ footer{
     height: auto;
     width: auto;
     margin: 2vh;
-    border: 2px solid var(--deep-blue);
+    border: 2px solid var(--border-color);
     color: var(--deep-blue);
+    background-color: var(--yellow-gold);
 }
 
 .submit-icon{

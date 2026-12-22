@@ -131,23 +131,27 @@ const projectCardUI = {
     starting_project : async() => {
         const startButton = document.getElementById('start-modal-initiate');
         startButton.addEventListener('click', async(event) => {
-            const textarea = event.target.parentNode.parentNode.children[3];
-            if(textarea.value == ''){
-                show_modal("Uh Oh!","Please fill out the entire form");
-                return;
-            }
-            const title = event.target.parentNode.parentNode.children[1].children[0].textContent;
-            const goal = event.target.parentNode.parentNode.children[2].children[0].textContent;
-            const steps = [];
-            steps.push(textarea.value);
-            if(await system.send_request_to_make_current_project(title, goal, steps)){
-                const user = await system.fetch_for_user_email();
-                const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
-                if(await request_to_delete_user_project(projectType, title, user)){
-                    window.location.reload();
+            const targetButton = event.target;
+            const textarea = targetButton.closest(".textarea-start-project-first-step");
+            if(textarea){
+                if(textarea.value != ""){
+                    const title = targetButton.closest(".project-title-container").querySelector(".project-title").textContent;
+                    const goal = targetButton.closest(".project-goal-container").querySelector(".project-goal").textContent;
+                    const steps = [];
+                    steps.push(textarea.value);
+                    if(await system.send_request_to_make_current_project(title, goal, steps)){
+                        const user = await system.fetch_for_user_email();
+                        const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
+                        if(await request_to_delete_user_project(projectType, title, user)){
+                            window.location.reload();
+                            return;
+                        }
+                        system.show_toast("Sorry", "unable to remove that project");
+                    }
                     return;
                 }
-                system.show_toast("Sorry", "unable to remove that project");
+                system.show_toast("Uh Oh!","Please fill out the first step on the form");
+                return;
             }
             return;
         });
@@ -619,13 +623,6 @@ const system = {
         system.page_navigation_functionality(numPages);
     },
 
-
-
-
-
-
-
-
     populate_project_matrix : function(numPages, userProjects){
 
         //todo: need to be able to return a single index in the matrix... need to set local storage before this
@@ -641,16 +638,6 @@ const system = {
             console.log(USER_PROJECTS_MATRIX);
         }
     },
-
-
-
-
-
-
-
-
-
-
 
 
 

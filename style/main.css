@@ -1826,7 +1826,7 @@ textarea{
     justify-content: center;
     align-items: center;
 
-    z-index: -500;
+    z-index: -100;
     background-color: rgba(0,0,0,0.2);
     border: 2px solid var(--border3);
 
@@ -1837,7 +1837,7 @@ textarea{
 
 .modal-overlay-backdrop-show{
     opacity: 1;
-    z-index: 500;
+    z-index: 100;
 }
 
 .start-project-modal{

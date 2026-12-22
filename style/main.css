@@ -1417,6 +1417,10 @@ footer{
     }
 }
 
+textarea{
+    font-weight: 100;
+}
+
 
 .add-project-header-container{
     flex-direction: column;

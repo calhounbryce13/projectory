@@ -599,8 +599,8 @@ const system = {
                 userProjects = Array.from(userProjects);
                 numPages = projectCardUI.build_page_icons(userProjects);
                 //todo: populate the project matrix here. then pass the matrix index that is in localstorage into populate_project() in place of the entire array
-                const singlePage = populate_project_matrix(numPages, userProjects);
-                projectCardUI.populate_project_screen(singlePage);
+                //const singlePage = populate_project_matrix(numPages, userProjects);
+                projectCardUI.populate_project_screen(userProjects);
             }catch(error){
                 console.log(error);
                 system.show_toast("Uh Oh", "There was an error fetching your project data, please try again");

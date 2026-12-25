@@ -139,6 +139,8 @@ const projectCardUI = {
                     const goal = targetButton.closest(".project-goal-container").querySelector(".project-goal").textContent;
                     const steps = [];
                     steps.push(textarea.value);
+
+
                     if(await system.send_request_to_make_current_project(title, goal, steps)){
                         const user = await system.fetch_for_user_email();
                         const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
@@ -149,6 +151,9 @@ const projectCardUI = {
                         system.show_toast("Sorry", "unable to remove that project");
                     }
                     return;
+
+
+                    
                 }
                 system.show_toast("Uh Oh!","Please fill out the first step on the form");
                 return;

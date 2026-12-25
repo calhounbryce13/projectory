@@ -45,11 +45,18 @@
         color: var(--yellow-gold);
         background-color: var(--deep-blue);
     }
+    #current-icon:hover{
+        background-image: url('../icons/icons8-current-100-alt.png');
+    }
+
+    #completed-icon:hover{
+        background-image: url('../icons/completed-icon-alt.png');
+    }
+
+    #planned-icon:hover{
+        background-image: url('../icons/planned-icon-alt.png');
+    }
 }
-
-
-
-
 
 #current-icon{
     background-image: url('../icons/icons8-current-100.png');

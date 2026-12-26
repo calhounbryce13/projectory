@@ -45,13 +45,13 @@
         color: var(--yellow-gold);
         background-color: var(--deep-blue);
     }
-    .home-screen-buttons:hover:nth-child(1) > .icon-container{
+    .home-screen-buttons:nth-child(1):hover > #current-icon{
         background-image: url('../icons/icons8-current-100-alt.png');
     }
-    .home-screen-buttons:hover:nth-child(2) > .icon-container{
+    .home-screen-buttons:nth-child(1):hover > #planned-icon{
         background-image: url('../icons/planned-icon-alt.png');
     }
-    .home-screen-buttons:hover:nth-child(3) > .icon-container{
+    .home-screen-buttons:nth-child(2):hover > #completed-icon{
         background-image: url('../icons/completed-icon-alt.png');
     }
 }

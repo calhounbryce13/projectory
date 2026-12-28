@@ -1333,10 +1333,10 @@ footer{
 .add-new{
     height: 7vh;
     width: 4vw;
-    background-image: url('../icons/plus-icon.svg');
+    background-image: url('../icons/plus-icon.png');
     background-position: center;
     background-repeat: no-repeat;
-    background-size: contain;
+    background-size: 60%;
     transition: background-color .1s ease-in-out;
 }
 

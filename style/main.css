@@ -161,7 +161,19 @@
     padding: 1%;
 }
 
+.editing-icon{
+    height: 9vw;
+    width: 9vw;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
 @media(min-width:900px){
+    .editing-icon{
+        height: 2vw;
+        width: 2vw;
+    }
     .update-field-button:hover{
         background-color: var(--deep-blue);
         color: var(--yellow-gold);
@@ -172,14 +184,6 @@
     .update-field-button:hover > #goal{
         background-image: url("../icons/icons8-goal-100-alt.png");
     }
-}
-
-.editing-icon{
-    height: 2vw;
-    width: 2vw;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
 }
 
 #title{
@@ -282,6 +286,13 @@ a{
 
 .edit-modal-input-block{
     margin-bottom: 10vh !important;
+    gap: 20px;
+}
+
+@media(min-width:900px){
+    .edit-modal-input-block{
+        gap: 0px;
+    }
 }
 
 .edit-modal-title{
@@ -325,8 +336,14 @@ a{
 }
 
 .edit-project-modal button{
-    font-size: 2vw;
+    font-size: 8vw;
     width: auto;    
+}
+
+@media(min-width:900px){
+    .edit-project-modal button{
+        font-size: 2vw;
+    }
 }
 
 .project-add-new-text{
@@ -1336,7 +1353,7 @@ footer{
     background-image: url('../icons/plus-icon.png');
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 60%;
+    background-size: 15%;
     transition: background-color .1s ease-in-out;
 }
 
@@ -1363,6 +1380,9 @@ footer{
     #home-button:hover{
         background-color: var(--deep-blue);
         background-image: url('../icons/home-icon-hover.svg');
+    }
+    .add-new{
+        background-size: 60%;
     }
 }
 

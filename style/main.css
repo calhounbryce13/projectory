@@ -5,7 +5,7 @@
     --edit-projects-button: rgb(204, 204, 204);
     --off-white: rgba(247, 249, 252, 1.0);
     --soft-blue: rgba(58, 134, 255, 1.0);
-    --light-grey-blue: rgba(230, 237, 245, 1.0);
+    --light-grey-blue: rgb(230, 237, 245);
     --forest-green: rgba(34, 139, 87, 1.0);
     --light-biege: rgba(250, 250, 245, 1.0);
     --soft-sage: rgba(232, 240, 230, 1);
@@ -150,13 +150,28 @@
     background-color: var(--yellow-gold);
 }
 
-.blue-button{
+.update-field-button{
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--deep-blue);
-    color: var(--frosted-blue);
+    background-color: var(--yellow-gold);
+    color: var(--deep-blue);
+    gap: 10px;
+    padding: 1%;
+}
+
+@media(min-width:900px){
+    .update-field-button:hover{
+        background-color: var(--deep-blue);
+        color: var(--yellow-gold);
+    }
+    .update-field-button:hover > #title{
+        background-image: url("../icons/icons8-title-100-alt.png");
+    }
+    .update-field-button:hover > #goal{
+        background-image: url("../icons/icons8-goal-100-alt.png");
+    }
 }
 
 .editing-icon{
@@ -285,6 +300,9 @@ a{
     height: auto;
     width: 100%;
     margin-bottom: 3vh;
+    border-radius: 20px;
+    background-color: rgb(211, 218, 225);
+    padding: 1%;
 }
 
 .project-title-container-edit-modal > *{
@@ -308,7 +326,7 @@ a{
 
 .edit-project-modal button{
     font-size: 2vw;
-    width: 25%;    
+    width: auto;    
 }
 
 .project-add-new-text{
@@ -1323,6 +1341,7 @@ footer{
 }
 
 .add-new:hover{
+    background-image: url('../icons/plus-icon-alt.png');
     background-color: var(--deep-blue) !important;
 }
 

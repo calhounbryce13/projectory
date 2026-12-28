@@ -151,9 +151,6 @@ const projectCardUI = {
                         system.show_toast("Sorry", "unable to remove that project");
                     }
                     return;
-
-
-                    
                 }
                 system.show_toast("Uh Oh!","Please fill out the first step on the form");
                 return;

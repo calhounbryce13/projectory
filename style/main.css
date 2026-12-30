@@ -1768,6 +1768,7 @@ textarea{
     font-size: 5vw;
     height: auto;
     width: auto;
+    color: var(--deep-blue);
 }
 
 @media(min-width: 900px){

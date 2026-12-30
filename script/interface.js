@@ -29,4 +29,31 @@ const class_list_add = function(element, className){
     }
 }
 
-export { get_element_by_id, class_list_remove, class_list_add }
+const get_closest_ancestor = function(source, destination ){
+    if(source && destination){
+        try{
+            return source.closest(destination);
+        }catch(error){
+            console.error(error);
+            return false;
+        }
+    }
+    console.error("invalid input to helper function!");
+    return false;
+}
+
+const get_first_descendant = function(source, destination){
+    if(source && destination){
+        try{
+            return source.querySelector(destination);
+        }catch(error){
+            console.error(error);
+        }
+    }
+    console.error("invalid input to helper function!");
+    return false;
+}
+
+export { get_element_by_id, class_list_remove, class_list_add,
+        get_closest_ancestor, get_first_descendant
+        }

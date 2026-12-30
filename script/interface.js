@@ -5,8 +5,8 @@ const get_element_by_id = function(id){
         return document.getElementById(id);
     }catch(error){
         console.error(error);
-        return false;
     }
+    return false;
 }
 
 const class_list_remove = function(element, className){
@@ -35,8 +35,8 @@ const get_closest_ancestor = function(source, destination ){
             return source.closest(destination);
         }catch(error){
             console.error(error);
-            return false;
         }
+        return false;
     }
     console.error("invalid input to helper function!");
     return false;
@@ -49,6 +49,7 @@ const get_first_descendant = function(source, destination){
         }catch(error){
             console.error(error);
         }
+        return false;
     }
     console.error("invalid input to helper function!");
     return false;

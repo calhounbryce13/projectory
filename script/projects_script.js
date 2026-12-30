@@ -3,6 +3,7 @@ import { endpoints } from "./endpoints.js";
 import TEST_PROJECTS from "../db_dev/user_data.js";
 import svgs from "./svg.js";
 import * as UI from './interface.js';
+import * as Comms from './communication.js';
 
 const LOADING_ANIMATION_DELAY = 1000; 
 const PROJECTS_PER_PAGE = 3;
@@ -129,74 +130,57 @@ const projectCardUI = {
     },
 
     starting_project : async() => {
-        const startButton = document.getElementById('start-modal-initiate');
-        startButton.addEventListener('click', async(event) => {
-            const targetButton = event.target;
-            const textarea = UI.get_closest_ancestor(targetButton, ".textarea-start-project-first-step");
-            if(textarea){
-                if(textarea.value != ""){
-                    const title = UI.get_first_descendant(UI.get_closest_ancestor(targetButton, ".project-title-container"), ".project-title").textContent;
-                    const goal = UI.get_first_descendant(UI.get_closest_ancestor(targetButton, ".project-goal-container"), ".project-goal").textContent;
-                    if(title && goal){
-                        const steps = [];
-                        steps.push(textarea.value);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                        if(await system.send_request_to_make_current_project(title, goal, steps)){
-                            const user = await system.fetch_for_user_email();
-                            const projectType = localStorage.getItem("Projectory-project-type").toLowerCase();
-                            if(await request_to_delete_user_project(projectType, title, user)){
-                                window.location.reload();
-                                return;
+        const startButton = UI.get_element_by_id('start-modal-initiate');
+        if(startButton){
+            startButton.addEventListener('click', async(event) => {
+                const targetButton = event.target;
+                const textarea = UI.get_closest_ancestor(targetButton, ".textarea-start-project-first-step");
+                if(textarea){
+                    if(textarea.value != ""){
+                        let title = UI.get_first_descendant(UI.get_closest_ancestor(targetButton, ".project-title-container"), ".project-title");
+                        let goal = UI.get_first_descendant(UI.get_closest_ancestor(targetButton, ".project-goal-container"), ".project-goal");
+                        if(title && goal){
+                            title = title.textContent;
+                            goal = goal.textContent;
+                            const steps = [];
+                            steps.push(textarea.value);
+                            const status = await Comms.request_to_start_planned_project(title, goal, steps);
+                            switch(status){
+                                case 201:
+                                    system.show_toast("Success!","Your Planned project was started in the 'Current' section.");
+                                    break;
+                                case 401:
+                                    system.show_toast("Invalid session","Sorry, there was an issue validating your session.");
+                                    break;
+                                case 500:
+                                    system.show_toast("Database error","Sorry, there was an issue with the database while checking pre-conditions.");
+                                    break;
+                                case 501:
+                                    system.show_toast("Database error","Sorry, there was an issue with the database while trying to save your project.");
+                                    break;
+                                case 409:
+                                    system.show_toast("Conflict","There is already a 'Current' project with the same name, please change the title and try again.");
+                                    break;
+                                case 502:
+                                    system.show_toast("Database error","Sorry, an issue occured while trying to move this project to the 'Current' section.");
+                                    break;
+                                case 503:
+                                    system.show_toast("Database error","Sorry, an issue occured while trying to move this project. ");
+                                    break;
+                                default:
+                                    system.show_toast("Project successfully started in the 'Current' section","An issue occured with the database while removing this one, please try to delete it manually.");
+                                    break;
                             }
-                            system.show_toast("Sorry", "unable to remove that project");
+                            return;
                         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                        
                         return;
                     }
+                    system.show_toast("Uh Oh!","Please fill out the first step on the form");
+                    return;
                 }
-                system.show_toast("Uh Oh!","Please fill out the first step on the form");
                 return;
-            }
-            return;
-        });
+            });
+        }
     },
 
     project_functions : function(){

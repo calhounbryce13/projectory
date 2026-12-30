@@ -2,7 +2,7 @@
 import { endpoints } from "./endpoints.js";
 
 
-const request_to_start_planned_project = async() => {
+const request_to_start_planned_project = async(title, goal, steps) => {
     try{
         let response = await fetch(endpoints.start_project, {
             method : "POST",
@@ -16,7 +16,7 @@ const request_to_start_planned_project = async() => {
                 "tasks": steps
             }
         });
-        return response.status;
+        return (response.status);
     }catch(error){
         console.error(error);
         return false;

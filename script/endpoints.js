@@ -15,6 +15,7 @@ export const endpoints = {
     subtask_generator: host + "subtask-generator",
     user_email: host + "get-user-email",
     get_nums: host + 'get-amounts',
+    start_project: host + 'start-project',
     link_remover: host2 + "link-remover",
     link_inserter: host2 + "link-inserter",
     deletion: host3 + "deletion",

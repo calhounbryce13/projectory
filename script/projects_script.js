@@ -147,7 +147,7 @@ const projectCardUI = {
                             const status = await Comms.request_to_start_planned_project(title, goal, steps);
                             switch(status){
                                 case 201:
-                                    system.show_toast("Success!","Your Planned project was started in the 'Current' section.");
+                                    system.show_toast("Nice!","Your Planned project was started in the 'Current' section.");
                                     break;
                                 case 401:
                                     system.show_toast("Invalid session","Sorry, there was an issue validating your session.");
@@ -666,35 +666,6 @@ const system = {
     },
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     page_navigation_functionality : function(numPages){
         if(!(localStorage.getItem("Projectory-page-index"))){
             localStorage.setItem("Projectory-page-index", 0);
@@ -755,8 +726,6 @@ const system = {
 
     show_modal_to_start_planned_project : function(event){
         system.populate_modal_to_start_planned_project(event);
-        const parent = Array.from(document.getElementsByClassName('modal-overlay-backdrop'))[0];
-        parent.classList.add('modal-overlay-backdrop-show');
         const startProjectModal = Array.from(document.getElementsByClassName('start-project-modal'))[0];
         startProjectModal.classList.add('start-project-modal-show');
         system.textarea_dynamic_height_functionality();
@@ -1074,14 +1043,12 @@ const system = {
         Array.from(document.getElementsByClassName('toast-subject'))[0].textContent = header;
         Array.from(document.getElementsByClassName('toast-mssg'))[0].textContent = message;
         const toast = Array.from(document.getElementsByClassName('notification'))[0];
+        toast.classList.add('toast-show');
         setTimeout(()=>{
-            toast.classList.add('toast-show');
-            setTimeout(()=>{
-                toast.classList.remove('toast-show');
-                Array.from(document.getElementsByClassName('toast-subject'))[0].textContent = '';
-                Array.from(document.getElementsByClassName('toast-mssg'))[0].textContent = '';
-            }, 7000);
-        }, 500);
+            toast.classList.remove('toast-show');
+            Array.from(document.getElementsByClassName('toast-subject'))[0].textContent = '';
+            Array.from(document.getElementsByClassName('toast-mssg'))[0].textContent = '';
+        }, 6000);
     },
 
     textarea_dynamic_height_functionality : function(){

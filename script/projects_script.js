@@ -133,6 +133,7 @@ const projectCardUI = {
         const startButton = UI.get_element_by_id('start-modal-initiate');
         if(startButton){
             startButton.addEventListener('click', async(event) => {
+                console.log("here");
                 const targetButton = event.target;
                 const textarea = UI.get_closest_ancestor(targetButton, ".textarea-start-project-first-step");
                 if(textarea){
@@ -178,9 +179,12 @@ const projectCardUI = {
                     system.show_toast("Uh Oh!","Please fill out the first step on the form");
                     return;
                 }
+                console.error("no start textarea found");
                 return;
             });
         }
+        console.error("no start button");
+        return;
     },
 
     project_functions : function(){
@@ -207,7 +211,6 @@ const projectCardUI = {
             this.start_a_planned_project_functionality();
         }
     },
-
 
     build_page_icons : function(userProjectsArray){
         const numPages = Math.ceil(userProjectsArray.length / PROJECTS_PER_PAGE);
@@ -1112,7 +1115,7 @@ const system = {
                                 system.show_toast("Uh Oh", "user not found");
                                 return;
                             case 500:
-                                system.show_toast("Uh Oh", "There was an issue connecting to the database to confirm your account. Please try again.");
+                                system.show_toast("Uh Oh", "There was an issue connecting to the database to access your account. Please try again.");
                                 return;
                             case 502:
                                 system.show_toast("Uh Oh", "There was an issue connecting to the database to save your project. Please try again.");
